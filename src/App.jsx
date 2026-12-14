@@ -1,5 +1,7 @@
 
 import './App.css'
+import Carta from './components/carta' 
+import cartas from './data/cartas' 
 
 function App() {
   return (
@@ -38,6 +40,20 @@ function App() {
     />
   </div>
 </section> 
+      <section id="cartas" className="seccion-cartas">
+        <h2>Nuestra primera carta</h2>
+
+        <div className="contenedor-cartas">
+  {cartas.map((carta) => (
+    <Carta
+      key={carta.id}
+      nombre={carta.nombre}
+      imagen={carta.imagen}
+      significado={carta.significado}
+    />
+  ))}
+</div>
+      </section>
     </main>
   )
 }

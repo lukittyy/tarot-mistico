@@ -1,0 +1,32 @@
+.carta {
+  width: 200px;
+  padding: 12px;
+  background: linear-gradient(145deg, #21152e, #10091c);
+  border: 1px solid #d8b56d;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 20px #d8b56d22;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.carta:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px #d8b56d66;
+}
+
+.carta img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.carta h3 {
+  color: #d8b56d;
+  font-size: 18px;
+  margin-top: 12px;
+}
+.carta p {
+  color: #d5c5df;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 10px;
+}

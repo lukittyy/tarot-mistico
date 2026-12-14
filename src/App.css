@@ -190,3 +190,27 @@ p {
     width: 210px;
   }
 }
+.seccion-cartas {
+  padding: 80px 20px;
+  border-top: 1px solid #493452;
+  margin-top: 60px;
+}
+
+.seccion-cartas h2 {
+  color: #d8b56d;
+  font-size: 36px;
+  margin-bottom: 40px;
+}
+
+.seccion-cartas .carta {
+  margin: 0 auto;
+}
+.contenedor-cartas {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
