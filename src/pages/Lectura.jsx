@@ -22,6 +22,10 @@ function Lectura() {
   const [cartasSeleccionadas, setCartasSeleccionadas] = useState([])
   const [interpretacion, setInterpretacion] = useState('')
   const [consejo, setConsejo] = useState('')
+  const [mostrarInterpretacion, setMostrarInterpretacion] = useState(false) 
+  const [mostrarConsejo, setMostrarConsejo] = useState(false) 
+  const interpretacionRef = useRef(null)
+  const consejoRef = useRef(null) 
   const lecturaGuardada = useRef(false) 
   const seleccionarCartas = () => {
   const mazoMezclado = [...cartas].sort(() => Math.random() - 0.5)
@@ -71,7 +75,34 @@ useEffect(() => {
   historial.unshift(nuevaLectura)
 
   localStorage.setItem('historialTarot', JSON.stringify(historial))
-}, []) 
+}, [])
+
+useEffect(() => {
+  if (!mostrarInterpretacion) return
+
+  const observer = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('visible')
+          observer.unobserve(entrada.target)
+        }
+      })
+    },
+    { threshold: 0.2 }
+  )
+
+  if (interpretacionRef.current) {
+    observer.observe(interpretacionRef.current)
+  }
+
+  if (consejoRef.current) {
+    observer.observe(consejoRef.current)
+  }
+
+  return () => observer.disconnect()
+}, [mostrarInterpretacion])
+
   return (
     <main className="pagina-lectura">
       <section className="encabezado-lectura">
@@ -90,47 +121,72 @@ useEffect(() => {
   </div>
 )}
 <div className="cartas-seleccionadas">
-  {cartasSeleccionadas.map((carta) => (
-    <div className="carta-lectura" key={carta.id}>
-        <span className="posicion-carta">
-  ✧ {carta.posicion} ✧
-</span> 
+  {cartasSeleccionadas.map((carta, index) => (
+    <div
+      className="carta-lectura"
+      key={carta.id}
+      style={{ animationDelay: `${index * 0.25}s` }}
+      onAnimationEnd={() => {
+        if (index === cartasSeleccionadas.length - 1) {
+          setMostrarInterpretacion(true)
+        }
+      }}
+    >
+      <span className="posicion-carta">
+        ✧ {carta.posicion} ✧
+      </span>
+
       <img
-  src={carta.imagen}
-  alt={carta.nombre}
-  className={carta.invertida ? 'carta-invertida' : ''}
-/> 
+        src={carta.imagen}
+        alt={carta.nombre}
+        className={carta.invertida ? 'carta-invertida' : ''}
+      />
+
       <h3>{carta.nombre}</h3>
 
-<span className="orientacion-carta">
-  {carta.invertida ? '✧ Carta invertida' : '✧ Carta derecha'}
-</span> 
- 
+      <span className="orientacion-carta">
+        {carta.invertida ? '✧ Carta invertida' : '✧ Carta derecha'}
+      </span>
     </div>
   ))}
-</div> 
+</div>
+</section>
+ 
 <p className="mensaje-intuicion">
   ✧ Conectá con tu intuición. Hay mensajes que esperan ser descubiertos. ✧
 </p> 
-<section className="interpretacion-lectura">
-  <span>✧ EL MENSAJE DE LAS CARTAS ✧</span>
 
-  <h2>Lo que las cartas cuentan sobre tu situación</h2>
+{mostrarInterpretacion && (
+  <section
+  ref={interpretacionRef}
+  className="interpretacion-lectura revelar-scroll" 
+> 
+    <span>✧ EL MENSAJE DE LAS CARTAS ✧</span>
 
-  <div className="texto-interpretacion">
-  <p>{interpretacion}</p>
-</div> 
-</section>
-<section className="consejo-lectura">
-  <span>✧ UN MENSAJE PARA VOS ✧</span>
+    <h2>Lo que las cartas cuentan sobre tu situación</h2>
 
-  <h2>☾ Un consejo para vos</h2>
+    <div className="texto-interpretacion">
+      <p>{interpretacion}</p>
+    </div>
+  </section>
+)}
 
-  <p>{consejo}</p>
-</section> 
-      </section>
+
+{mostrarInterpretacion && (
+  <section
+    ref={consejoRef}
+    className="consejo-lectura revelar-scroll"
+  > 
+    <span>✧ UN MENSAJE PARA VOS ✧</span>
+
+    <h2>☾ Un consejo para vos</h2>
+
+    <p>{consejo}</p>
+  </section>
+)} 
     </main>
-  )
+  ) 
 }
 
 export default Lectura
+

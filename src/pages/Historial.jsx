@@ -6,6 +6,7 @@ function Historial() {
   const [historial, setHistorial] = useState([])
   const [lecturaSeleccionada, setLecturaSeleccionada] = useState(null) 
   const [notaPersonal, setNotaPersonal] = useState('') 
+  const [lecturaAEliminar, setLecturaAEliminar] = useState(null) 
   const [mensajeGuardado, setMensajeGuardado] = useState(false)
 
   useEffect(() => {
@@ -86,9 +87,9 @@ function Historial() {
             Ver lectura
         </button> 
 
-         <button onClick={() => eliminarLectura(lectura.id)}>
-           Eliminar
-         </button> 
+         <button onClick={() => setLecturaAEliminar(lectura)}>
+              Eliminar
+         </button>
       </article>
     ))}
   </div>
@@ -109,6 +110,8 @@ function Historial() {
         <img src={carta.imagen} alt={carta.nombre} />
       </div>
     ))}
+
+    
 
     <h3>Interpretación</h3>
     <p>{lecturaSeleccionada.interpretacion}</p>
@@ -139,6 +142,32 @@ function Historial() {
 )} 
   </div>
     
+)} 
+
+{lecturaAEliminar && (
+  <div className="confirmacion-eliminar">
+    <h3>¿Eliminar esta lectura?</h3>
+
+    <p>
+      Esta acción eliminará la lectura de tu historial y no se podrá recuperar.
+    </p>
+
+    <button
+  onClick={() => {
+  console.log('Se hizo clic en eliminar')
+  console.log('Lectura seleccionada:', lecturaAEliminar)
+
+  eliminarLectura(lecturaAEliminar.id)
+  setLecturaAEliminar(null)
+}} 
+> 
+      Sí, eliminar
+    </button>
+
+    <button type="button" onClick={() => setLecturaAEliminar(null)}>
+      Cancelar
+    </button>
+  </div>
 )} 
       </section>
     </main>

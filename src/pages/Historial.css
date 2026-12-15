@@ -269,3 +269,82 @@
     transform: translateY(0);
   }
 }
+
+.confirmacion-eliminar {
+  max-width: 480px;
+  margin: 35px auto;
+  padding: 35px;
+  border: 1px solid #9B6DFF;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #241B32, #14101D);
+  box-shadow: 0 0 30px #9B6DFF25;
+  text-align: center;
+  animation: aparecerConfirmacion 0.35s ease;
+}
+
+.confirmacion-eliminar h3 {
+  margin-bottom: 15px;
+  color: #E5C88E;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.confirmacion-eliminar p {
+  margin-bottom: 25px;
+  color: #E9DDF3;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.confirmacion-eliminar button {
+  margin: 8px;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Botón de confirmar */
+.confirmacion-eliminar button:first-of-type {
+  border: 1px solid #C9A7EB;
+  background: linear-gradient(135deg, #9B6DFF, #6D4A9C);
+  color: #FFFFFF;
+  box-shadow: 0 0 15px #9B6DFF30;
+}
+
+.confirmacion-eliminar button:first-of-type:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 22px #9B6DFF65;
+}
+
+/* Botón de cancelar */
+.confirmacion-eliminar button:last-of-type {
+  border: 1px solid #8B789D;
+  background: transparent;
+  color: #E9DDF3;
+}
+
+.confirmacion-eliminar button:last-of-type:hover {
+  border-color: #C9A7EB;
+  background: #C9A7EB15;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+}
+
+@keyframes aparecerConfirmacion {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

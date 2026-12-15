@@ -137,3 +137,42 @@
   line-height: 1.6;
   text-shadow: 0 0 18px #C9A7EB50;
 }
+
+.carta-lectura {
+  animation: aparecerCarta 0.8s ease both;
+}
+
+@keyframes aparecerCarta {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.revelar-scroll {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.revelar-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes aparecerMensaje {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
