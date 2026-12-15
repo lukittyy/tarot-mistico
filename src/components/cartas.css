@@ -1,12 +1,20 @@
 .carta {
   width: 200px;
-  padding: 12px;
+  padding: 14px;
   background: linear-gradient(145deg, #21152e, #10091c);
-  border: 1px solid #d8b56d;
-  border-radius: 12px;
+  border: 2px solid #d8b56d;
+  border-radius: 14px;
   text-align: center;
   box-shadow: 0 0 20px #d8b56d22;
   transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.6s, box-shadow 0.3s;
+  perspective: 1000px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
 }
 
 .carta:hover {
@@ -16,7 +24,10 @@
 
 .carta img {
   width: 100%;
-  border-radius: 8px;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
 }
 
 .carta h3 {
@@ -24,9 +35,238 @@
   font-size: 18px;
   margin-top: 12px;
 }
+
 .carta p {
   color: #d5c5df;
   font-size: 14px;
   line-height: 1.6;
   margin-top: 10px;
+}
+.carta-reverso {
+  width: 100%;
+  height: 270px;
+  background:
+    radial-gradient(circle, #493052 0%, #21152e 45%, #10091c 100%);
+  border: 2px solid #d8b56d;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  box-shadow:
+    inset 0 0 20px #d8b56d33,
+    0 0 10px #d8b56d22;
+  position: relative;
+}
+
+.carta-reverso::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #d8b56d88;
+  border-radius: 5px;
+}
+
+.carta-reverso span {
+  color: #e5c77f;
+  font-size: 32px;
+  z-index: 1;
+}
+
+.carta-reverso span {
+  color: #d8b56d;
+  font-size: 32px;
+}
+
+.carta-interior {
+  width: 100%;
+  height: 300px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.carta.revelada .carta-interior {
+  transform: rotateY(180deg);
+}
+
+.carta-frente,
+.carta-atras {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.carta-frente {
+  background: linear-gradient(145deg, #30203f, #10091c);
+  border: 2px solid #d8b56d;
+}
+
+.carta-atras {
+  background: linear-gradient(145deg, #21152e, #10091c);
+  border: 2px solid #d8b56d;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  text-align: center;
+  box-sizing: border-box;
+  box-shadow: inset 0 0 20px #d8b56d22;
+}
+.carta-atras h3 {
+  color: #d8b56d;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.carta-atras p {
+  color: #d5c5df;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.carta-atras::before {
+  content: '✧';
+  color: #d8b56d;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+.grupo-cartas {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.grupo-cartas h2 {
+  color: #E5C88E;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  text-align: center;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 35px;
+  position: relative;
+}
+
+.grupo-cartas h2::after {
+  content: '✧ ━━━━━━━━━ ✧';
+  display: block;
+  color: #B99A60;
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-top: 12px;
+}
+.encabezado-grupo {
+  text-align: center;
+  margin: 40px 0 15px;
+  padding: 10px;
+}
+
+.encabezado-grupo span {
+  display: block;
+  color: #C9A7EB;
+  font-size: 18px;
+  letter-spacing: 5px;
+  margin: 12px 0;
+}
+
+.encabezado-grupo h2 {
+  color: #E5C88E;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin: 15px 0;
+  text-shadow: 0 0 15px #C9A7EB55;
+}
+
+.encabezado-grupo p {
+  color: #BBA6D3;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 12px 0;
+}
+.carta-invertida {
+  transform: rotate(180deg);
+}
+.resultado-tirada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.resultado-tirada img {
+  width: 250px;
+  max-width: 90%;
+  display: block;
+}
+
+.resultado-tirada h3 {
+  color: #E5C88E;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+}
+
+.resultado-tirada span {
+  color: #C9A7EB;
+  letter-spacing: 2px;
+}
+
+.resultado-tirada p {
+  color: #F8F3FC;
+  max-width: 500px;
+  line-height: 1.8;
+  margin: 0 auto;
+}
+.seccion-tirada {
+  padding: 100px 20px;
+  text-align: center;
+  background: radial-gradient(circle, #21172f, #0B0912 75%);
+  border-top: 1px solid #C9A7EB33;
+  border-bottom: 1px solid #C9A7EB33;
+}
+
+.encabezado-tirada span {
+  color: #C9A7EB;
+  font-size: 12px;
+  letter-spacing: 5px;
+}
+
+.encabezado-tirada h2 {
+  color: #E5C88E;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  margin: 20px 0;
+}
+
+.encabezado-tirada p {
+  color: #BBA6D3;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.encabezado-tirada button {
+  background: transparent;
+  color: #E5C88E;
+  border: 1px solid #B99A60;
+  padding: 14px 30px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.encabezado-tirada button:hover {
+  background: #B99A60;
+  color: #0B0912;
+  box-shadow: 0 0 20px #B99A6066;
 }
