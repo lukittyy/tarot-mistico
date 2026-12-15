@@ -4,14 +4,43 @@ import './Historial.css'
 
 function Historial() {
   const [historial, setHistorial] = useState([])
+  const [lecturaSeleccionada, setLecturaSeleccionada] = useState(null) 
+  const [notaPersonal, setNotaPersonal] = useState('') 
+  const [mensajeGuardado, setMensajeGuardado] = useState(false)
 
   useEffect(() => {
+    
     const historialGuardado = JSON.parse(
       localStorage.getItem('historialTarot')
     ) || []
 
     setHistorial(historialGuardado)
   }, [])
+
+  function eliminarLectura(id) {
+  const nuevoHistorial = historial.filter((lectura) => lectura.id !== id)
+
+  setHistorial(nuevoHistorial)
+
+  localStorage.setItem('historialTarot', JSON.stringify(nuevoHistorial))
+} 
+  function guardarNota() {
+  const nuevoHistorial = historial.map((lectura) =>
+    lectura.id === lecturaSeleccionada.id
+      ? { ...lectura, notaPersonal }
+      : lectura
+  )
+
+  setHistorial(nuevoHistorial)
+
+  localStorage.setItem('historialTarot', JSON.stringify(nuevoHistorial))
+
+  setLecturaSeleccionada({
+    ...lecturaSeleccionada,
+    notaPersonal
+  })
+  setMensajeGuardado(true) 
+} 
 
   return (
 
@@ -48,10 +77,69 @@ function Historial() {
         {lectura.pregunta && (
           <p>Tu pregunta: {lectura.pregunta}</p>
         )}
+        <button
+            onClick={() => { setLecturaSeleccionada(lectura) 
+             setNotaPersonal(lectura.notaPersonal || '') 
+             setMensajeGuardado(false) 
+             }}
+            > 
+            Ver lectura
+        </button> 
+
+         <button onClick={() => eliminarLectura(lectura.id)}>
+           Eliminar
+         </button> 
       </article>
     ))}
   </div>
 )}
+      {lecturaSeleccionada && (
+  <div className="detalle-lectura">
+    <h2>Tu lectura</h2>
+
+    <button onClick={() => setLecturaSeleccionada(null)}>
+        Volver al historial
+    </button> 
+
+    {lecturaSeleccionada.cartas.map((carta) => (
+      <div key={carta.id}>
+        <h3>{carta.nombre}</h3>
+        <p>{carta.posicion}</p>
+        <p>{carta.invertida ? 'Carta invertida' : 'Carta derecha'}</p>
+        <img src={carta.imagen} alt={carta.nombre} />
+      </div>
+    ))}
+
+    <h3>Interpretación</h3>
+    <p>{lecturaSeleccionada.interpretacion}</p>
+
+    <h3>Un consejo para vos</h3>
+    <p>{lecturaSeleccionada.consejo}</p>
+     <div className="reflexion-personal">
+  <h3>✧ Mi reflexión personal</h3>
+
+  <p>¿Qué te dejó esta lectura? Podés guardar aquí tus pensamientos.</p>
+
+  <textarea
+    value={notaPersonal}
+    onChange={(e) => setNotaPersonal(e.target.value)}
+    placeholder="Escribí tu reflexión aquí..."
+    rows="5"
+  />
+</div> 
+     <button onClick={guardarNota}>
+  {lecturaSeleccionada.notaPersonal
+    ? 'Actualizar reflexión'
+    : 'Guardar reflexión'}
+</button>  
+    {mensajeGuardado && (
+  <p className="mensaje-guardado">
+    ✧ Tu reflexión fue guardada correctamente ✧
+  </p>
+)} 
+  </div>
+    
+)} 
       </section>
     </main>
   )
