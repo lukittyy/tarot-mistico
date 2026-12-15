@@ -10,6 +10,7 @@ function Navbar() {
         <a href="/#inicio">Inicio</a>
         <a href="/#cartas">Las cartas</a>
         <Link to="/consulta">Mi lectura</Link> 
+        <Link to="/historial">Mi historial</Link> 
       </nav>
     </header>
   )

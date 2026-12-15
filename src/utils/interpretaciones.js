@@ -50,30 +50,58 @@ function interpretarCartaPorTema(carta, tema) {
 }
 
 function interpretarPosicion(carta, tema) {
-  const significado = obtenerSignificado(carta)
+  const significado = obtenerSignificado(carta) 
+
+  const mensajesPorTema = {
+    amor: {
+      derecha: 'En el amor, esta energía puede ayudarte a comprender mejor tus sentimientos, tus vínculos y la forma en que te relacionás con los demás.',
+      invertida: 'En el amor, esta energía puede señalar emociones difíciles de expresar, inseguridades o situaciones sentimentales que necesitan mayor claridad.'
+    },
+
+    trabajo: {
+      derecha: 'En el ámbito laboral, esta energía puede relacionarse con tus capacidades, tus proyectos y las oportunidades que podés desarrollar.',
+      invertida: 'En el trabajo, esta energía puede reflejar dudas sobre tus capacidades, obstáculos o decisiones que necesitan más atención.'
+    },
+
+    crecimiento: {
+      derecha: 'En tu crecimiento personal, esta energía puede representar aprendizajes, descubrimientos y una mayor conexión con vos misma.',
+      invertida: 'En tu camino personal, esta energía puede señalar bloqueos internos, inseguridades o aspectos de vos que necesitan ser comprendidos.'
+    },
+
+    energia: {
+      derecha: 'En tu momento actual, esta energía puede ayudarte a reconocer tus posibilidades y comprender mejor lo que estás atravesando.',
+      invertida: 'En tu momento actual, esta energía puede invitarte a detenerte, revisar lo que sentís y observar aquello que necesita atención.'
+    }
+  }
+
+  const temaActual = mensajesPorTema[tema] || mensajesPorTema.energia
+
+  const interpretacionTematica = carta.invertida
+    ? temaActual.invertida
+    : temaActual.derecha
+
 
   
 const mensajes = {
-  Pasado: `Al mirar hacia atrás, ${carta.nombre} puede representar una experiencia o aprendizaje que todavía tiene algo para mostrarte. ${significado}`,
+  Pasado: `Al mirar hacia atrás, ${carta.nombre} puede representar una experiencia o aprendizaje que todavía tiene algo para mostrarte. ${interpretacionTematica} ${significado}`,
 
-  Presente: `En este momento, ${carta.nombre} invita a prestar atención a lo que estás viviendo y a reconocer qué necesita tu atención ahora. ${significado}`,
+  Presente: `En este momento, ${carta.nombre} invita a prestar atención a lo que estás viviendo y a reconocer qué necesita tu atención ahora. ${interpretacionTematica} ${significado}`,
 
-  'Posible camino': `De cara a lo que podría venir, ${carta.nombre} señala aspectos que vale la pena considerar. No es un destino escrito, sino una posibilidad para reflexionar sobre tus próximos pasos. ${significado}`,
+  'Posible camino': `De cara a lo que podría venir, ${carta.nombre} señala aspectos que vale la pena considerar. No es un destino escrito, sino una posibilidad para reflexionar sobre tus próximos pasos. ${interpretacionTematica} ${significado}`,
 
-  'Situación actual': `Esta carta refleja aspectos importantes de la situación que estás atravesando. ${carta.nombre} te invita a observar con atención qué está ocurriendo en este momento. ${mensajeTematico} ${significado}`,
+  'Situación actual': `Esta carta refleja aspectos importantes de la situación que estás atravesando. ${carta.nombre} te invita a observar con atención qué está ocurriendo en este momento. ${interpretacionTematica} ${significado}`,
 
-  Obstáculo: `En esta posición, ${carta.nombre} puede señalar una dificultad, un miedo o algo que está interfiriendo en tu camino. Reconocerlo puede ayudarte a encontrar otra perspectiva. ${mensajeTematico} ${significado}`,
+  Obstáculo: `En esta posición, ${carta.nombre} puede señalar una dificultad, un miedo o algo que está interfiriendo en tu camino. Reconocerlo puede ayudarte a encontrar otra perspectiva. ${interpretacionTematica} ${significado}`,
 
-  'Influencia oculta': `Hay aspectos que quizás todavía no estás viendo con claridad. ${carta.nombre} invita a explorar emociones, pensamientos o circunstancias que podrían estar influyendo en tu situación. ${mensajeTematico} ${significado}`,
+  'Influencia oculta': `Hay aspectos que quizás todavía no estás viendo con claridad. ${carta.nombre} invita a explorar emociones, pensamientos o circunstancias que podrían estar influyendo en tu situación. ${interpretacionTematica} ${significado}`,
 
-  'Influencia externa': `Esta carta pone el foco en aquello que te rodea. ${carta.nombre} puede representar personas, circunstancias o situaciones externas que influyen en lo que estás viviendo. ${mensajeTematico} ${significado}`,
+  'Influencia externa': `Esta carta pone el foco en aquello que te rodea. ${carta.nombre} puede representar personas, circunstancias o situaciones externas que influyen en lo que estás viviendo. ${interpretacionTematica} ${significado}`,
 
-  Consejo: `El mensaje de ${carta.nombre} en esta posición te invita a considerar qué actitud o decisión podría ayudarte a avanzar. ${mensajeTematico} ${significado}`,
+  Consejo: `El mensaje de ${carta.nombre} en esta posición te invita a considerar qué actitud o decisión podría ayudarte a avanzar. ${interpretacionTematica} ${significado}`,
 
-  'Posible dirección': `Esta carta muestra una dirección que podría tomar la situación si las circunstancias actuales continúan. ${carta.nombre} te invita a reflexionar sobre las posibilidades que tenés por delante. ${mensajeTematico} ${significado}`
+  'Posible dirección': `Esta carta muestra una dirección que podría tomar la situación si las circunstancias actuales continúan. ${carta.nombre} te invita a reflexionar sobre las posibilidades que tenés por delante. ${interpretacionTematica} ${significado}`
 }
-
-
+ 
   return mensajes[carta.posicion] || `${carta.nombre}: ${significado}`
 }
 
@@ -107,34 +135,7 @@ function generarConsejoPersonalizado(tema, cartas) {
 
   const significado = obtenerSignificado(carta)
 
-const mensajesPorTema = {
-  amor: {
-    derecha: 'En el amor, esta energía puede ayudarte a comprender mejor tus sentimientos, tus vínculos y la forma en que te relacionás con los demás.',
-    invertida: 'En el amor, esta energía puede señalar emociones difíciles de expresar, inseguridades o situaciones sentimentales que necesitan mayor claridad.'
-  },
-
-  trabajo: {
-    derecha: 'En el ámbito laboral, esta energía puede relacionarse con tus capacidades, tus proyectos y las oportunidades que podés desarrollar.',
-    invertida: 'En el trabajo, esta energía puede reflejar dudas sobre tus capacidades, obstáculos o decisiones que necesitan más atención.'
-  },
-
-  crecimiento: {
-    derecha: 'En tu crecimiento personal, esta energía puede representar aprendizajes, descubrimientos y una mayor conexión con vos misma.',
-    invertida: 'En tu camino personal, esta energía puede señalar bloqueos internos, inseguridades o aspectos de vos que necesitan ser comprendidos.'
-  },
-
-  energia: {
-    derecha: 'En tu momento actual, esta energía puede ayudarte a reconocer tus posibilidades y comprender mejor lo que estás atravesando.',
-    invertida: 'En tu momento actual, esta energía puede invitarte a detenerte, revisar lo que sentís y observar aquello que necesita atención.'
-  }
-}
-
-const temaActual = mensajesPorTema[tema] || mensajesPorTema.energia
-
-const mensajeTematico = carta.invertida
-  ? temaActual.invertida
-  : temaActual.derecha
-
+ 
   const interpretacionTematica = interpretarCartaPorTema(carta, tema) 
 
   const contextos = {

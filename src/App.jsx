@@ -6,6 +6,7 @@ import Consulta from './pages/Consulta'
 import Navbar from './components/Navbar'
 import Footer from './components/footer' 
 import Lectura from './pages/Lectura'
+import Historial from './pages/Historial'
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Route path="/" element={<Inicio />} />
         <Route path="/consulta" element={<Consulta />} />
         <Route path="/lectura" element={<Lectura />} />
+        <Route path="/historial" element={<Historial />} />
       </Routes>
             <Footer /> 
     </>

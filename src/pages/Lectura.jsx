@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react' 
+import { useLocation, useNavigate } from 'react-router-dom'
 import { cartas } from '../data/cartas'
 import './Lectura.css'
 import { generarInterpretacion } from '../utils/interpretaciones' 
 function Lectura() {
   const location = useLocation()
+  const navigate = useNavigate()
   const consulta = location.state
   const posiciones = {
   1: ['Mensaje principal'],
@@ -21,6 +22,7 @@ function Lectura() {
   const [cartasSeleccionadas, setCartasSeleccionadas] = useState([])
   const [interpretacion, setInterpretacion] = useState('')
   const [consejo, setConsejo] = useState('')
+  const lecturaGuardada = useRef(false) 
   const seleccionarCartas = () => {
   const mazoMezclado = [...cartas].sort(() => Math.random() - 0.5)
 
@@ -31,6 +33,10 @@ function Lectura() {
 }))
 } 
 useEffect(() => {
+  if (lecturaGuardada.current) return
+
+  lecturaGuardada.current = true
+
   const nuevasCartas = seleccionarCartas()
 
   setCartasSeleccionadas(nuevasCartas)
@@ -39,6 +45,32 @@ useEffect(() => {
 
   setInterpretacion(resultado.interpretacion)
   setConsejo(resultado.consejo)
+
+  const nuevaLectura = {
+    id: Date.now(),
+    fecha: new Date().toLocaleString('es-AR'),
+    tipo: consulta.tipo,
+    tema: consulta.tema || 'general',
+    cantidad: consulta.cantidad,
+    pregunta: consulta.pregunta,
+    cartas: nuevasCartas.map((carta) => ({
+      id: carta.id,
+      nombre: carta.nombre,
+      imagen: carta.imagen,
+      invertida: carta.invertida,
+      posicion: carta.posicion
+    })),
+    interpretacion: resultado.interpretacion,
+    consejo: resultado.consejo
+  }
+
+  const historial = JSON.parse(
+    localStorage.getItem('historialTarot')
+  ) || []
+
+  historial.unshift(nuevaLectura)
+
+  localStorage.setItem('historialTarot', JSON.stringify(historial))
 }, []) 
   return (
     <main className="pagina-lectura">
