@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { cartas } from '../data/cartas'
 import './Lectura.css'
+import { generarInterpretacion } from '../utils/interpretaciones' 
 function Lectura() {
   const location = useLocation()
   const consulta = location.state
@@ -18,6 +19,8 @@ function Lectura() {
   ]
 }
   const [cartasSeleccionadas, setCartasSeleccionadas] = useState([])
+  const [interpretacion, setInterpretacion] = useState('')
+  const [consejo, setConsejo] = useState('')
   const seleccionarCartas = () => {
   const mazoMezclado = [...cartas].sort(() => Math.random() - 0.5)
 
@@ -28,8 +31,15 @@ function Lectura() {
 }))
 } 
 useEffect(() => {
-  setCartasSeleccionadas(seleccionarCartas())
-}, [])
+  const nuevasCartas = seleccionarCartas()
+
+  setCartasSeleccionadas(nuevasCartas)
+
+  const resultado = generarInterpretacion(consulta, nuevasCartas)
+
+  setInterpretacion(resultado.interpretacion)
+  setConsejo(resultado.consejo)
+}, []) 
   return (
     <main className="pagina-lectura">
       <section className="encabezado-lectura">
@@ -62,34 +72,30 @@ useEffect(() => {
 
 <span className="orientacion-carta">
   {carta.invertida ? '✧ Carta invertida' : '✧ Carta derecha'}
-</span>
-
-<p>
-  {carta.invertida
-    ? carta.significadoInvertido
-    : carta.significado}
-</p> 
+</span> 
+ 
     </div>
   ))}
 </div> 
+<p className="mensaje-intuicion">
+  ✧ Conectá con tu intuición. Hay mensajes que esperan ser descubiertos. ✧
+</p> 
 <section className="interpretacion-lectura">
   <span>✧ EL MENSAJE DE LAS CARTAS ✧</span>
 
   <h2>Lo que las cartas cuentan sobre tu situación</h2>
 
   <div className="texto-interpretacion">
-    <p>
-      Las cartas tienen una historia para contarte.
-      Aquí descubrirás cómo se relacionan sus mensajes
-      con tu situación y qué nuevas perspectivas pueden ofrecerte.
-    </p>
-  </div>
+  <p>{interpretacion}</p>
+</div> 
 </section>
+<section className="consejo-lectura">
+  <span>✧ UN MENSAJE PARA VOS ✧</span>
 
-        <p>
-          Las cartas tienen una nueva perspectiva para ofrecerte.
-          Conectá con tu intuición y descubrí lo que puede revelar esta tirada.
-        </p>
+  <h2>☾ Un consejo para vos</h2>
+
+  <p>{consejo}</p>
+</section> 
       </section>
     </main>
   )

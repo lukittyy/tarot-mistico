@@ -88,7 +88,52 @@
 
 .texto-interpretacion p {
   color: #F8F3FC;
-  font-size: 16px;
-  line-height: 2;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  line-height: 1.9;
   text-align: left;
+  white-space: pre-line;
+}
+.consejo-lectura {
+  max-width: 750px;
+  margin: 40px auto 80px;
+  padding: 40px 35px;
+  text-align: center;
+  border: 1px solid #C9A7EB70;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #292039, #171220);
+  box-shadow: 0 0 30px #C9A7EB20;
+}
+
+.consejo-lectura span {
+  color: #C9A7EB;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.consejo-lectura h2 {
+  margin: 20px 0;
+  color: #E5C88E;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.consejo-lectura p {
+  color: #F8F3FC;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.8;
+}
+.mensaje-intuicion {
+  margin: 65px auto 45px;
+  max-width: 800px;
+  text-align: center;
+  color: #E5C88E;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-style: italic;
+  letter-spacing: 1.5px;
+  line-height: 1.6;
+  text-shadow: 0 0 18px #C9A7EB50;
 }
