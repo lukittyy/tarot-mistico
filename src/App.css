@@ -1,16 +1,55 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
 #root {
   width: 100%;
   min-height: 100vh;
 }
 
+
 main {
   min-height: 100vh;
-  background: linear-gradient(135deg, #10091c, #21112e, #10091c);
+  background:
+    radial-gradient(2px 2px at 8% 15%, #e5c88e 50%, transparent 100%),
+    radial-gradient(2px 2px at 92% 25%, #ffffff 50%, transparent 100%),
+    radial-gradient(1px 1px at 15% 55%, #d8b56d 50%, transparent 100%),
+    radial-gradient(2px 2px at 85% 70%, #c9a7eb 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 5% 85%, #ffffff 50%, transparent 100%),
+    radial-gradient(2px 2px at 96% 90%, #e5c88e 50%, transparent 100%),
+    radial-gradient(1px 1px at 50% 40%, #c9a7eb 50%, transparent 100%),
+    radial-gradient(ellipse at 10% 20%, #68408022 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 45%, #76509b20 0%, transparent 38%),
+    radial-gradient(ellipse at 50% 90%, #9b6dff12 0%, transparent 40%),
+    linear-gradient(135deg, #10091c, #21112e, #10091c);
+
+  background-size:
+    100% 650px,
+    100% 650px,
+    100% 650px,
+    100% 650px,
+    100% 650px,
+    100% 650px,
+    100% 650px,
+    auto, auto, auto, auto;
+
+  background-repeat:
+    repeat-y,
+    repeat-y,
+    repeat-y,
+    repeat-y,
+    repeat-y,
+    repeat-y,
+    repeat-y,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat;
+
   color: #f5e9d0;
   text-align: center;
   padding: 60px 20px;
 }
+
 
 h1 {
   color: #d8b56d;
@@ -23,32 +62,55 @@ p {
   font-size: 18px;
 }
 
+
 .encabezado {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 40px;
-  border-bottom: 1px solid #493452;
-}
-
-.encabezado h2 {
-  color: #d8b56d;
-  font-size: 24px;
+  padding: 16px 45px;
+  background: linear-gradient(90deg, #160e22, #21152f, #160e22);
+  border-bottom: 1px solid #d8b56d55;
+  box-shadow: 0 4px 25px #00000033;
+  position: relative;
+  z-index: 10;
 }
 
 .encabezado nav {
   display: flex;
+  align-items: center;
   gap: 30px;
 }
 
-.encabezado a {
+.encabezado nav a {
+  position: relative;
   color: #e8dff0;
   text-decoration: none;
-  transition: color 0.3s;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  padding: 8px 0;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
-.encabezado a:hover {
-  color: #d8b56d;
+.encabezado nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: 0;
+  left: 50%;
+  background: #d8b56d;
+  box-shadow: 0 0 8px #d8b56d;
+  transition: all 0.3s ease;
+}
+
+.encabezado nav a:hover {
+  color: #e5c88e;
+  text-shadow: 0 0 12px #d8b56d66;
+}
+
+.encabezado nav a:hover::after {
+  width: 100%;
+  left: 0;
 }
 
 
@@ -125,20 +187,25 @@ p {
 
 .boton-tirada {
   display: inline-block;
-  margin-top: 30px;
-  padding: 15px 30px;
+  margin-top: 35px;
+  padding: 16px 36px;
   border: 1px solid #d8b56d;
-  border-radius: 30px;
-  color: #d8b56d;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #c9a7eb, #a77bd5);
+  color: #160d22;
   text-decoration: none;
-  font-weight: bold;
-  transition: all 0.3s;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  box-shadow: 0 0 18px #c9a7eb55, 0 0 30px #d8b56d22;
+  transition: all 0.35s ease;
 }
 
 .boton-tirada:hover {
-  background-color: #d8b56d;
-  color: #10091c;
-}
+  transform: translateY(-4px);
+  background: linear-gradient(135deg, #e5c88e, #c9a7eb);
+  box-shadow: 0 0 25px #c9a7eb88, 0 0 35px #d8b56d55;
+  color: #160d22;
+} 
 
 .carta-portada {
   margin-top: 55px;
@@ -216,4 +283,442 @@ p {
 }
 html {
   scroll-behavior: smooth;
+}
+
+.portada-zodiacal {
+  position: relative;
+  max-width: 1200px;
+  min-height: 600px;
+  margin: 20px auto 0;
+  padding: 70px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at center, #35234d 0%, #1b1229 45%, #10091c 100%);
+  border-radius: 25px;
+}
+
+.portada-zodiacal .presentacion-contenido {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.portada-zodiacal .presentacion-contenido h1 {
+  color: #f8f3fc;
+  font-family: 'Playfair Display', serif;
+  font-size: 64px;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+} 
+
+.portada-zodiacal .presentacion-contenido p {
+  color: #e5d9ee;
+  margin: 0 auto;
+}
+
+.portada-zodiacal .carta-portada {
+  display: none;
+}
+
+.circulo-zodiacal {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  filter: drop-shadow(0 0 18px #c9a7eb33); 
+}
+
+.anillo-zodiacal {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #d8b56d99;
+  border-radius: 50%;
+  box-shadow:
+  0 0 15px #d8b56d33,
+  0 0 35px #c9a7eb22,
+  inset 0 0 20px #c9a7eb11;
+  animation: giroZodiacal 90s linear infinite;
+  transform-origin: center;
+}
+
+.anillo-zodiacal::after {
+  content: '✦';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #e5c88e;
+  font-size: 18px;
+  text-shadow: 0 0 10px #e5c88e;
+} 
+
+.anillo-interior {
+  position: absolute;
+  width: 72%;
+  height: 72%;
+  border: 1px solid #c9a7eb66;
+  border-radius: 50%;
+}
+
+.luna-zodiacal {
+  color: #e5c88e;
+  font-size: 65px;
+  text-shadow: 0 0 25px #d8b56d88;
+}
+
+
+.simbolo-zodiacal {
+  position: absolute;
+  color: #e5c88e;
+  font-size: 25px;
+  text-shadow: 0 0 12px #d8b56d88;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.simbolo-zodiacal:hover {
+  color: #ffffff;
+  transform: scale(1.3);
+  text-shadow: 0 0 20px #d8b56d;
+}
+
+.aries { top: 0; left: 50%; transform: translateX(-50%); }
+.tauro { top: 7%; right: 22%; }
+.geminis { top: 22%; right: 7%; }
+.cancer { top: 50%; right: 0; transform: translateY(-50%); }
+.leo { bottom: 22%; right: 7%; }
+.virgo { bottom: 7%; right: 22%; }
+.libra { bottom: 0; left: 50%; transform: translateX(-50%); }
+.escorpio { bottom: 7%; left: 22%; }
+.sagitario { bottom: 22%; left: 7%; }
+.capricornio { top: 50%; left: 0; transform: translateY(-50%); }
+.acuario { top: 22%; left: 7%; }
+.piscis { top: 7%; left: 22%; }
+
+.constelaciones-zodiacales {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #e5c88e;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.constelaciones-zodiacales path {
+  fill: none;
+  stroke: #d8b56d;
+  stroke-width: 1;
+  opacity: 0.65;
+}
+
+.estrellas-constelacion circle {
+  filter: drop-shadow(0 0 5px #e5c88e);
+  animation: brilloEstrellas 3s ease-in-out infinite alternate;
+}
+
+@keyframes brilloEstrellas {
+  from {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 3px #e5c88e);
+  }
+
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 9px #e5c88e);
+  }
+}
+
+
+.portada-zodiacal {
+  background:
+    radial-gradient(ellipse at 20% 25%, #65408055 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 70%, #76509b44 0%, transparent 38%),
+    radial-gradient(ellipse at 50% 50%, #38234f 0%, #1b1229 55%, #10091c 100%);
+}
+
+
+
+.portada-zodiacal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 65%, #b58ad822 0%, transparent 22%),
+    radial-gradient(circle at 85% 20%, #a77bd52b 0%, transparent 25%),
+    radial-gradient(ellipse at 50% 100%, #9b6dff18 0%, transparent 45%);
+  filter: blur(18px);
+}
+
+
+.portada-zodiacal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 12% 20%, #ffffffaa 50%, transparent 100%),
+    radial-gradient(2px 2px at 28% 75%, #e5c88e 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 75% 18%, #ffffffcc 50%, transparent 100%),
+    radial-gradient(2px 2px at 88% 55%, #d8b56d 50%, transparent 100%),
+    radial-gradient(1px 1px at 65% 85%, #ffffffaa 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 45% 12%, #ffffff99 50%, transparent 100%);
+}
+
+
+.circulo-zodiacal::before,
+.circulo-zodiacal::after {
+  content: '✦';
+  position: absolute;
+  color: #e5c88e;
+  font-size: 17px;
+  text-shadow: 0 0 10px #e5c88e, 0 0 20px #c9a7eb;
+  animation: destelloCosmico 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.circulo-zodiacal::before {
+  top: 12%;
+  left: -8%;
+}
+
+.circulo-zodiacal::after {
+  bottom: 14%;
+  right: -8%;
+  animation-delay: 1.5s;
+}
+
+@keyframes destelloCosmico {
+  from {
+    opacity: 0.3;
+    transform: scale(0.7) rotate(0deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.2) rotate(25deg);
+  }
+}
+@keyframes giroZodiacal {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.portada-zodiacal .presentacion-contenido {
+  animation: aparecerPortada 1.5s ease-out both;
+}
+
+.portada-zodiacal .boton-tirada {
+  animation: aparecerBoton 1.8s ease-out 0.8s both;
+}
+
+.portada-zodiacal .circulo-zodiacal {
+  animation: aparecerCirculo 2s ease-out both;
+}
+
+@keyframes aparecerPortada {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aparecerBoton {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aparecerCirculo {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+.titulo-coleccion {
+  text-align: center;
+  margin: 70px auto 65px;
+  padding: 30px 20px;
+  position: relative;
+  background: radial-gradient(
+  ellipse at center,
+  #9b6dff18 0%,
+  transparent 70%
+);
+border-radius: 50%; 
+}
+
+.titulo-coleccion .adorno-coleccion {
+  display: block;
+  color: #d8b56d;
+  font-size: 17px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.titulo-coleccion h2 {
+  color: #f8f3fc;
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 500;
+  margin: 0 0 15px;
+  text-shadow: 0 0 20px #c9a7eb44;
+}
+
+.titulo-coleccion p {
+  color: #c9a7eb;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+.titulo-coleccion .subtitulo-coleccion {
+  color: #d8b56d;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+main::before,
+main::after {
+  content: '✦  ·  ☾  ·  ✧  ·  ✦';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 55px;
+  color: #d8b56d;
+  font-size: 19px;
+  line-height: 95px;
+  letter-spacing: 8px;
+  opacity: 0.45;
+  text-shadow: 0 0 12px #c9a7eb88;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+main::before {
+  left: 8px;
+}
+
+main::after {
+  right: 8px;
+}
+.titulo-coleccion::before,
+.titulo-coleccion::after {
+  content: '✧';
+  position: absolute;
+  color: #d8b56d;
+  font-size: 25px;
+  text-shadow: 0 0 12px #c9a7eb;
+  animation: brilloEstrellas 3s ease-in-out infinite alternate;
+}
+
+.titulo-coleccion::before {
+  top: 45%;
+  left: 12%;
+}
+
+.titulo-coleccion::after {
+  top: 45%;
+  right: 12%;
+  animation-delay: 1.5s;
+}
+/* Cielo estrellado para toda la página */
+
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(2px 2px at 8% 12%, #e5c88e 50%, transparent 100%),
+    radial-gradient(2px 2px at 25% 35%, #ffffff 50%, transparent 100%),
+    radial-gradient(1px 1px at 78% 18%, #d8b56d 50%, transparent 100%),
+    radial-gradient(2px 2px at 92% 48%, #c9a7eb 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 15% 72%, #ffffff 50%, transparent 100%),
+    radial-gradient(2px 2px at 85% 85%, #e5c88e 50%, transparent 100%),
+    radial-gradient(1px 1px at 48% 62%, #c9a7eb 50%, transparent 100%);
+
+  background-size: 100% 650px;
+  background-repeat: repeat-y;
+  opacity: 0.65;
+}
+
+.logo-tarot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-tarot h2 {
+  margin: 0;
+  color: #f8f3fc;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.logo-simbolo {
+  color: #e5c88e;
+  font-size: 30px;
+  text-shadow: 0 0 12px #d8b56d88;
+}
+
+.logo-destello {
+  color: #c9a7eb;
+  font-size: 17px;
+  text-shadow: 0 0 10px #c9a7eb;
 }

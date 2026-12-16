@@ -1,25 +1,20 @@
 .carta {
   width: 200px;
-  padding: 14px;
-  background: linear-gradient(145deg, #21152e, #10091c);
-  border: 2px solid #d8b56d;
-  border-radius: 14px;
-  text-align: center;
-  box-shadow: 0 0 20px #d8b56d22;
-  transition: transform 0.3s, box-shadow 0.3s;
-  cursor: pointer;
-  transform-style: preserve-3d;
-  transition: transform 0.6s, box-shadow 0.3s;
-  perspective: 1000px;
+  padding: 0;
   background: transparent;
   border: none;
   box-shadow: none;
-  padding: 0;
+  cursor: pointer;
+  text-align: center;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.3s;
+  font: inherit;
 }
 
 .carta:hover {
   transform: translateY(-8px);
-  box-shadow: 0 0 25px #d8b56d66;
+  filter: drop-shadow(0 0 12px #d8b56d);
 }
 
 .carta img {

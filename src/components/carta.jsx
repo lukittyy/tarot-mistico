@@ -9,10 +9,13 @@ function Carta({ nombre, imagen, significado }) {
   }
 
   return (
-    <article
-      className={`carta ${isReversed ? 'revelada' : ''}`}
-      onClick={handleCardClick}
-    >
+    <button
+  type="button"
+  className={`carta ${isReversed ? 'revelada' : ''}`}
+  onClick={handleCardClick}
+  aria-label={`${isReversed ? 'Ocultar' : 'Revelar'} carta ${nombre}`}
+  aria-pressed={isReversed}
+> 
       <div className="carta-interior">
         <div className="carta-frente">
           {imagen ? (
@@ -31,7 +34,7 @@ function Carta({ nombre, imagen, significado }) {
           <p>{significado}</p>
         </div>
       </div>
-    </article>
+    </button>
   )
 }
 

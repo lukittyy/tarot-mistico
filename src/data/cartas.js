@@ -47,8 +47,7 @@ const cartas = [
     tipo: 'Arcano Mayor',
     significado: 'Representa la tradición, la espiritualidad, el aprendizaje y los valores.',
     significadoInvertido: 'Representa la rebeldía, el cuestionamiento de las tradiciones y el rechazo a las normas establecidas.' 
-  },
-    ,
+  }, 
   {
     id: 7,
     nombre: 'Los Enamorados',
@@ -358,8 +357,8 @@ const cartas = [
     imagen: '/images/41-FiveOfCoins.jpg',
     tipo: 'Arcano Menor',
     palo: 'Oros',
-    significado: 'Representa la competencia, los desafíos, la defensa de nuestras ideas y la necesidad de mantenernos firmes.',
-    significadoInvertido: 'Representa la falta de competencia, la evitación de desafíos, la debilidad en la defensa de nuestras ideas y la tendencia a rendirse.'
+    significado: 'Representa las dificultades materiales, la inseguridad, la sensación de pérdida y los momentos en los que necesitamos aceptar ayuda.',
+    significadoInvertido: 'Representa la recuperación, la superación de dificultades, la llegada de apoyo y la posibilidad de encontrar estabilidad.'
   },
   {
     id: 42,
@@ -594,8 +593,8 @@ const cartas = [
     imagen: '/images/67-ThreeOfWands.jpg',
     tipo: 'Arcano Menor',
     palo: 'Bastos',
-    significado: 'Representa la planificación, la visión a largo plazo, la expansión y la preparación para el futuro.',
-    significadoInvertido: 'Representa los obstáculos inesperados, las oportunidades perdidas y la dificultad para avanzar.'
+    significado: 'Representa la expansión, los primeros resultados de un esfuerzo, las oportunidades que llegan y la confianza para avanzar hacia nuevos horizontes.',
+    significadoInvertido: 'Representa los retrasos, los obstáculos inesperados, la falta de planificación y la frustración ante oportunidades que no se concretan.'
 
   },
     {
@@ -689,8 +688,8 @@ const cartas = [
     imagen: '/images/77-QueenOfWands.jpg',
     tipo: 'Arcano Menor',
     palo: 'Bastos',
-    significado: 'Representa la creatividad, la intuición, la sensibilidad y la capacidad de conectar con el mundo espiritual.',
-    significadoInvertido: 'Representa la falta de creatividad, la desconexión espiritual y la dificultad para expresar las emociones.'
+    significado: 'Representa la confianza, el carisma, la independencia, la creatividad y la capacidad de inspirar a los demás.',
+    significadoInvertido: 'Representa la inseguridad, los celos, la falta de confianza y las dificultades para expresar el propio potencial.' 
   },
   {
     id: 78,

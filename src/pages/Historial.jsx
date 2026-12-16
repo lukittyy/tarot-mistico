@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react' 
 import './Historial.css'
 
 function Historial() {
@@ -8,15 +8,39 @@ function Historial() {
   const [notaPersonal, setNotaPersonal] = useState('') 
   const [lecturaAEliminar, setLecturaAEliminar] = useState(null) 
   const [mensajeGuardado, setMensajeGuardado] = useState(false)
+  const detalleRef = useRef(null)
+  const confirmacionRef = useRef(null)
 
   useEffect(() => {
-    
+  try {
     const historialGuardado = JSON.parse(
       localStorage.getItem('historialTarot')
     ) || []
 
     setHistorial(historialGuardado)
-  }, [])
+  } catch (error) {
+    console.error('Error al cargar el historial:', error)
+    setHistorial([])
+  }
+}, [])
+
+useEffect(() => {
+  if (lecturaSeleccionada) {
+    detalleRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    })
+  }
+}, [lecturaSeleccionada])
+
+useEffect(() => {
+  if (lecturaAEliminar) {
+    confirmacionRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    })
+  }
+}, [lecturaAEliminar])
 
   function eliminarLectura(id) {
   const nuevoHistorial = historial.filter((lectura) => lectura.id !== id)
@@ -24,8 +48,15 @@ function Historial() {
   setHistorial(nuevoHistorial)
 
   localStorage.setItem('historialTarot', JSON.stringify(nuevoHistorial))
-} 
+
+  if (lecturaSeleccionada?.id === id) {
+    setLecturaSeleccionada(null)
+  }
+}
+
   function guardarNota() {
+  if (!lecturaSeleccionada) return
+
   const nuevoHistorial = historial.map((lectura) =>
     lectura.id === lecturaSeleccionada.id
       ? { ...lectura, notaPersonal }
@@ -87,15 +118,21 @@ function Historial() {
             Ver lectura
         </button> 
 
-         <button onClick={() => setLecturaAEliminar(lectura)}>
+         <button
+             onClick={() => {
+                console.log('Clic en Eliminar')
+                console.log('Lectura:', lectura)
+                setLecturaAEliminar(lectura)
+            }}
+>
               Eliminar
-         </button>
+         </button> 
       </article>
     ))}
   </div>
 )}
       {lecturaSeleccionada && (
-  <div className="detalle-lectura">
+  <div className="detalle-lectura" ref={detalleRef}> 
     <h2>Tu lectura</h2>
 
     <button onClick={() => setLecturaSeleccionada(null)}>
@@ -145,12 +182,19 @@ function Historial() {
 )} 
 
 {lecturaAEliminar && (
-  <div className="confirmacion-eliminar">
-    <h3>¿Eliminar esta lectura?</h3>
+  <div
+    className="confirmacion-eliminar"
+    ref={confirmacionRef} 
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="titulo-eliminar"
+    aria-describedby="descripcion-eliminar"
+  > 
+    <h3 id="titulo-eliminar">¿Eliminar esta lectura?</h3> 
 
-    <p>
-      Esta acción eliminará la lectura de tu historial y no se podrá recuperar.
-    </p>
+    <p id="descripcion-eliminar">
+        Esta acción eliminará la lectura de tu historial y no se podrá recuperar.
+    </p> 
 
     <button
   onClick={() => {

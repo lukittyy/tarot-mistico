@@ -137,6 +137,7 @@ function generarConsejoPersonalizado(tema, cartas) {
 
  
   const interpretacionTematica = interpretarCartaPorTema(carta, tema) 
+  const consejoDelTema = consejosPorTema[tema] || consejosPorTema.energia 
 
   const contextos = {
     amor: 'tus vínculos y tu vida sentimental',
@@ -155,11 +156,14 @@ ${significado}
 
 ${interpretacionTematica}
 
+${consejoDelTema} 
+
 Tomá este mensaje como una invitación a reflexionar sobre lo que estás viviendo y sobre cómo podés actuar a partir de ello.` 
 } 
 
 function generarInterpretacion(consulta, cartas) {
   const introduccion = introducciones[consulta.tema] || introducciones.energia
+  const pregunta = consulta.pregunta?.trim() 
   const consejo = generarConsejoPersonalizado(consulta.tema, cartas)
   
 
@@ -167,7 +171,7 @@ function generarInterpretacion(consulta, cartas) {
   return interpretarPosicion(carta, consulta.tema) 
 })
 
-  let interpretacionCompleta = `${introduccion}\n\n${interpretacionesCartas.join('\n\n')}`
+  let interpretacionCompleta = `${introduccion}${pregunta ? `\n\nTu pregunta: "${pregunta}"\n\nTomá esta inquietud como punto de partida para comprender los mensajes de las cartas.` : ''}\n\n${interpretacionesCartas.join('\n\n')}` 
 
 if (consulta.cantidad === 3) {
   interpretacionCompleta += `\n\n${relacionarCartas(cartas[0], cartas[1], consulta.tema)}`
