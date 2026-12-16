@@ -1,6 +1,7 @@
 
 import Carta from '../components/carta'
 import { Link } from 'react-router-dom' 
+import CartaDelDia from '../components/CartaDelDia'
 import {
   arcanosMayores,
   bastos,
@@ -119,6 +120,8 @@ return (
   <span className="luna-zodiacal">☾</span>
 </div> 
     </section>
+
+    <CartaDelDia /> 
 
     <section id="cartas" className="seccion-cartas">
       <div className="titulo-coleccion">

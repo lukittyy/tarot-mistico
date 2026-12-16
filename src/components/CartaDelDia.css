@@ -1,0 +1,97 @@
+
+.carta-del-dia {
+  position: relative;
+  max-width: 850px;
+  margin: 80px auto;
+  padding: 55px 30px;
+  text-align: center;
+  background: radial-gradient(circle at top, #241a35, #0B0912 75%);
+  border: 1px solid #9B6DFF55;
+  border-radius: 25px;
+  box-shadow: 0 0 35px #9B6DFF18;
+  overflow: hidden;
+}
+
+.carta-del-dia::before,
+.carta-del-dia::after {
+  content: '✧';
+  position: absolute;
+  color: #D8B56D;
+  font-size: 30px;
+  opacity: 0.7;
+}
+
+.carta-del-dia::before {
+  top: 22px;
+  left: 28px;
+}
+
+.carta-del-dia::after {
+  bottom: 22px;
+  right: 28px;
+}
+
+.carta-del-dia h2 {
+  color: #E5C88E;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  margin-bottom: 30px;
+}
+
+.carta-del-dia img {
+  width: 210px;
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 0 25px #C9A7EB35;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.carta-del-dia img:hover {
+  box-shadow: 0 0 35px #C9A7EB75;
+}
+
+.carta-del-dia h3 {
+  color: #F8F3FC;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  margin: 22px 0 10px;
+}
+
+.carta-del-dia p {
+  color: #C7B5D9;
+  line-height: 1.8;
+}
+
+.carta-del-dia button {
+  margin-top: 25px;
+  padding: 13px 28px;
+  border: 1px solid #B99A60;
+  border-radius: 30px;
+  background: transparent;
+  color: #E5C88E;
+  font-family: inherit;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.carta-del-dia button:hover {
+  background: #B99A60;
+  color: #0B0912;
+  box-shadow: 0 0 20px #B99A6066;
+}
+
+@media (max-width: 600px) {
+  .carta-del-dia {
+    margin: 50px 15px;
+    padding: 45px 20px;
+  }
+
+  .carta-del-dia h2 {
+    font-size: 30px;
+  }
+
+  .carta-del-dia img {
+    width: 180px;
+  }
+}
