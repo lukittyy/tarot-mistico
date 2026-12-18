@@ -3,20 +3,22 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { cartas } from '../data/cartas'
 import './Lectura.css'
 import { generarInterpretacion } from '../utils/interpretaciones' 
+import { useTranslation } from 'react-i18next'
 function Lectura() {
+  const { t } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
   const consulta = location.state
   const posiciones = {
-  1: ['Mensaje principal'],
-  3: ['Pasado', 'Presente', 'Posible camino'],
+  1: [t('mensajePrincipal')],
+  3: [t('pasado'), t('presente'), t('posibleCamino')],
   6: [
-    'Situación actual',
-    'Obstáculo',
-    'Influencia oculta',
-    'Influencia externa',
-    'Consejo',
-    'Posible dirección'
+    t('situacionActual'),
+    t('obstaculo'),
+    t('influenciaOculta'),
+    t('influenciaExterna'),
+    t('consejoPosicion'),
+    t('posibleDireccion')
   ]
 }
   const [cartasSeleccionadas, setCartasSeleccionadas] = useState([])
