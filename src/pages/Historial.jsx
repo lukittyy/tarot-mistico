@@ -1,13 +1,75 @@
 
 import { useState, useEffect, useRef } from 'react' 
+import { useTranslation } from 'react-i18next'
+import traduccionesCartas from '../data/traduccionesCartas'
 import './Historial.css'
+import { cartas } from '../data/cartas'
+import { generarInterpretacion } from '../utils/interpretaciones'
+
 
 function Historial() {
+  const { t, i18n } = useTranslation()
+  const idioma = (i18n.resolvedLanguage || i18n.language).split('-')[0]
+
+  function traducirPosicion(posicion) {
+    const posicionesTraducidas = {
+      'Mensaje principal': t('mensajePrincipal'),
+      'Pasado': t('pasado'),
+      'Presente': t('presente'),
+      'Posible camino': t('posibleCamino'),
+      'Situación actual': t('situacionActual'),
+      'Obstáculo': t('obstaculo'),
+      'Influencia oculta': t('influenciaOculta'),
+      'Influencia externa': t('influenciaExterna'),
+      'Consejo': t('consejoPosicion'),
+      'Posible dirección': t('posibleDireccion')
+    }
+
+    return posicionesTraducidas[posicion] || posicion
+  }
+
+  function obtenerNombreTraducido(carta) {
+    const cartaOriginal = cartas.find(
+      (original) => original.id === carta.id
+    )
+
+    return traduccionesCartas[idioma]?.[carta.id]?.nombre
+      || cartaOriginal?.nombre
+      || carta.nombre
+  }
+
+  function reconstruirCartas(cartasGuardadas) {
+    return cartasGuardadas.map((cartaGuardada) => {
+      const cartaOriginal = cartas.find(
+        (carta) => carta.id === cartaGuardada.id
+      )
+
+      return {
+        ...cartaOriginal,
+        ...cartaGuardada
+      }
+    })
+  }
+  
   const [historial, setHistorial] = useState([])
   const [lecturaSeleccionada, setLecturaSeleccionada] = useState(null) 
   const [notaPersonal, setNotaPersonal] = useState('') 
   const [lecturaAEliminar, setLecturaAEliminar] = useState(null) 
   const [mensajeGuardado, setMensajeGuardado] = useState(false)
+  const cartasReconstruidas = lecturaSeleccionada
+  ? reconstruirCartas(lecturaSeleccionada.cartas)
+  : []
+
+const resultadoTraducido = lecturaSeleccionada
+  ? generarInterpretacion(
+      {
+        tema: lecturaSeleccionada.tema || 'energia',
+        pregunta: lecturaSeleccionada.pregunta,
+        cantidad: lecturaSeleccionada.cantidad
+      },
+      cartasReconstruidas
+    )
+  : null
   const detalleRef = useRef(null)
   const confirmacionRef = useRef(null)
 
@@ -43,68 +105,74 @@ useEffect(() => {
 }, [lecturaAEliminar])
 
   function eliminarLectura(id) {
-  const nuevoHistorial = historial.filter((lectura) => lectura.id !== id)
+  try {
+    const nuevoHistorial = historial.filter((lectura) => lectura.id !== id)
 
-  setHistorial(nuevoHistorial)
+    localStorage.setItem('historialTarot', JSON.stringify(nuevoHistorial))
 
-  localStorage.setItem('historialTarot', JSON.stringify(nuevoHistorial))
+    setHistorial(nuevoHistorial)
 
-  if (lecturaSeleccionada?.id === id) {
-    setLecturaSeleccionada(null)
+    if (lecturaSeleccionada?.id === id) {
+      setLecturaSeleccionada(null)
+    }
+  } catch (error) {
+    console.error('Error al eliminar la lectura:', error)
   }
 }
 
   function guardarNota() {
   if (!lecturaSeleccionada) return
 
-  const nuevoHistorial = historial.map((lectura) =>
-    lectura.id === lecturaSeleccionada.id
-      ? { ...lectura, notaPersonal }
-      : lectura
-  )
+  try {
+    const nuevoHistorial = historial.map((lectura) =>
+      lectura.id === lecturaSeleccionada.id
+        ? { ...lectura, notaPersonal }
+        : lectura
+    )
 
-  setHistorial(nuevoHistorial)
+    localStorage.setItem('historialTarot', JSON.stringify(nuevoHistorial))
 
-  localStorage.setItem('historialTarot', JSON.stringify(nuevoHistorial))
+    setHistorial(nuevoHistorial)
 
-  setLecturaSeleccionada({
-    ...lecturaSeleccionada,
-    notaPersonal
-  })
-  setMensajeGuardado(true) 
-} 
+    setLecturaSeleccionada({
+      ...lecturaSeleccionada,
+      notaPersonal
+    })
+
+    setMensajeGuardado(true)
+  } catch (error) {
+    console.error('Error al guardar la reflexión:', error)
+    setMensajeGuardado(false)
+  }
+}
 
   return (
 
     <main className="pagina-historial">
       <section className="presentacion-historial">
-        <span>✧ TU CAMINO Y TUS MENSAJES ✧</span>
-
-        <h1>Mi historial</h1>
-
-        <p>
-          Un espacio para volver a tus lecturas, recordar sus mensajes
-          y descubrir cómo evoluciona tu camino.
-        </p>
-      </section>
+       <span>✧ {t('tuCamino')} ✧</span>
+       <h1>{t('historial')}</h1>
+       <p>{t('descripcionHistorial')}</p>
+     </section>
 
       <section className="lista-historial">
-        <h2>Tus lecturas anteriores</h2>
+        <h2>{t('lecturasAnteriores')}</h2>
 
         {historial.length === 0 ? (
   <p className="historial-vacio">
-    Todavía no tenés lecturas guardadas.
-    Cuando realices una tirada, podrás encontrarla aquí.
+     {t('historialVacio')}
+    {' '}
+     {t('cuandoRealices')}
   </p>
+
 ) : (
   <div className="tarjetas-historial">
     {historial.map((lectura) => (
       <article className="tarjeta-historial" key={lectura.id}>
-        <h3>{lectura.tema}</h3>
-
-        <p>Fecha: {lectura.fecha}</p>
-        <p>Tipo de lectura: {lectura.tipo}</p>
-        <p>Cantidad de cartas: {lectura.cantidad}</p>
+        <h3>{t(lectura.tema || 'general')}</h3>
+        <p>{t('fechaLectura')}: {lectura.fecha}</p>
+        <p>{t('tipoLectura')}: {t(lectura.tipo)}</p>
+        <p>{t('cantidadCartas')}: {lectura.cantidad}</p>
 
         {lectura.pregunta && (
           <p>Tu pregunta: {lectura.pregunta}</p>
@@ -115,7 +183,7 @@ useEffect(() => {
              setMensajeGuardado(false) 
              }}
             > 
-            Ver lectura
+            {t('verLectura')}
         </button> 
 
          <button
@@ -125,56 +193,57 @@ useEffect(() => {
                 setLecturaAEliminar(lectura)
             }}
 >
-              Eliminar
+              {t('eliminar')}
          </button> 
       </article>
     ))}
   </div>
 )}
       {lecturaSeleccionada && (
-  <div className="detalle-lectura" ref={detalleRef}> 
-    <h2>Tu lectura</h2>
-
-    <button onClick={() => setLecturaSeleccionada(null)}>
-        Volver al historial
-    </button> 
+  <div className="detalle-lectura" ref={detalleRef}>
+  <h2>{t('tuLectura')}</h2>
+  <button onClick={() => setLecturaSeleccionada(null)}>
+    {t('volverHistorial')}
+  </button>
 
     {lecturaSeleccionada.cartas.map((carta) => (
-      <div key={carta.id}>
-        <h3>{carta.nombre}</h3>
-        <p>{carta.posicion}</p>
-        <p>{carta.invertida ? 'Carta invertida' : 'Carta derecha'}</p>
-        <img src={carta.imagen} alt={carta.nombre} />
-      </div>
-    ))}
+  <div key={carta.id}>
+    <h3>{obtenerNombreTraducido(carta)}</h3>
+    <p>{traducirPosicion(carta.posicion)}</p> 
+    <p>{carta.invertida ? t('cartaInvertida') : t('cartaDerecha')}</p>
+    <img
+      src={carta.imagen}
+      alt={obtenerNombreTraducido(carta)}
+    />
+  </div>
+))}
 
     
+    <h3>{t('interpretacion')}</h3>
+     <p>{resultadoTraducido?.interpretacion}</p>
 
-    <h3>Interpretación</h3>
-    <p>{lecturaSeleccionada.interpretacion}</p>
+    <h3>{t('consejoLectura')}</h3>
+     <p>{resultadoTraducido?.consejo}</p>
 
-    <h3>Un consejo para vos</h3>
-    <p>{lecturaSeleccionada.consejo}</p>
      <div className="reflexion-personal">
-  <h3>✧ Mi reflexión personal</h3>
-
-  <p>¿Qué te dejó esta lectura? Podés guardar aquí tus pensamientos.</p>
+      <h3>{t('reflexionPersonal')}</h3>
+       <p>{t('queTeDejo')}</p>
 
   <textarea
     value={notaPersonal}
     onChange={(e) => setNotaPersonal(e.target.value)}
-    placeholder="Escribí tu reflexión aquí..."
+    placeholder={t('placeholderReflexion')}
     rows="5"
   />
 </div> 
      <button onClick={guardarNota}>
   {lecturaSeleccionada.notaPersonal
-    ? 'Actualizar reflexión'
-    : 'Guardar reflexión'}
+  ? t('actualizarReflexion')
+  : t('guardarReflexion')}
 </button>  
     {mensajeGuardado && (
   <p className="mensaje-guardado">
-    ✧ Tu reflexión fue guardada correctamente ✧
+    {t('reflexionGuardada')}
   </p>
 )} 
   </div>
@@ -190,11 +259,10 @@ useEffect(() => {
     aria-labelledby="titulo-eliminar"
     aria-describedby="descripcion-eliminar"
   > 
-    <h3 id="titulo-eliminar">¿Eliminar esta lectura?</h3> 
-
-    <p id="descripcion-eliminar">
-        Esta acción eliminará la lectura de tu historial y no se podrá recuperar.
-    </p> 
+    <h3 id="titulo-eliminar">{t('confirmarEliminar')}</h3>
+     <p id="descripcion-eliminar">
+      {t('descripcionEliminar')}
+     </p> 
 
     <button
   onClick={() => {
@@ -205,11 +273,11 @@ useEffect(() => {
   setLecturaAEliminar(null)
 }} 
 > 
-      Sí, eliminar
+      {t('siEliminar')}
     </button>
 
     <button type="button" onClick={() => setLecturaAEliminar(null)}>
-      Cancelar
+      {t('cancelar')}
     </button>
   </div>
 )} 

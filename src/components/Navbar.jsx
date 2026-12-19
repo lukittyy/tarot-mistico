@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom'
 import SelectorIdioma from './SelectorIdioma'
 import { useTranslation } from 'react-i18next'
+import './Navbar.css'
 
 function Navbar() {
   const { t } = useTranslation()
@@ -19,6 +20,7 @@ function Navbar() {
            <a href="/#cartas">{t('coleccion')}</a>
            <Link to="/consulta">{t('consulta')}</Link>
            <Link to="/historial">{t('historial')}</Link>
+           <Link to="/contacto">{t('contacto')}</Link>
         <SelectorIdioma />
       </nav>
     </header>

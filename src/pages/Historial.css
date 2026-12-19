@@ -348,3 +348,29 @@
     transform: translateY(0);
   }
 }
+@media (max-width: 600px) {
+  .pagina-historial {
+    padding: 40px 12px;
+  }
+
+  .lista-historial {
+    padding: 25px 15px;
+  }
+
+  .detalle-lectura {
+    padding: 25px 15px;
+  }
+
+  .reflexion-personal {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 22px 16px;
+    margin: 30px auto 20px;
+  }
+
+  .reflexion-personal textarea {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

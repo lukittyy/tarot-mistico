@@ -746,8 +746,8 @@ main::after {
 }
 @media (max-width: 600px) {
   .circulo-zodiacal {
-    width: 300px;
-    height: 300px;
+    width: 260px;
+    height: 260px;
   }
 }
 @media (max-width: 600px) {
@@ -771,5 +771,17 @@ main::after {
   .encabezado-grupo span {
     font-size: 12px;
     letter-spacing: 1px;
+  }
+}
+@media (max-width: 600px) {
+  .boton-comenzar {
+    min-width: 0;
+    width: auto;
+    max-width: 100%;
+    padding: 16px 22px;
+    font-size: 18px;
+    letter-spacing: 1px;
+    box-sizing: border-box;
+    white-space: normal;
   }
 }

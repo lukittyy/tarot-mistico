@@ -23,7 +23,7 @@ function CartaDelDia() {
       }
 
       const datos = await respuesta.json()
-      console.log(datos)
+      
       setCarta(datos)
     } catch (error) {
       setError(t('errorCarta'))
@@ -55,7 +55,7 @@ function CartaDelDia() {
     )
   }
 
-  const traduccion = traduccionesCartaDelDia[carta.slug]?.[idiomaActual]
+const traduccion = traduccionesCartaDelDia[carta?.slug]?.[idiomaActual] 
 
 const nombreCarta = traduccion?.nombre || carta.name
 

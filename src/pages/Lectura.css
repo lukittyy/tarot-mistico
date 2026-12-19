@@ -215,12 +215,22 @@
     transform: none;
   }
 
-    .interpretacion-lectura {
+  .interpretacion-lectura,
+  .consejo-lectura {
     width: 100%;
     max-width: 100%;
     margin: 30px 0;
-    padding: 25px 12px;
+    padding: 25px 18px;
     box-sizing: border-box;
   }
 
+  .texto-interpretacion p {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .consejo-lectura p {
+    font-size: 18px;
+    line-height: 1.7;
+  }
 } 

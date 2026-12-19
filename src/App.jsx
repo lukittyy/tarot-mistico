@@ -7,6 +7,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/footer' 
 import Lectura from './pages/Lectura'
 import Historial from './pages/Historial'
+import Contacto from './pages/Contacto'
 import NoEncontrado from './pages/NoEncontrado' 
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
         <Route path="/consulta" element={<Consulta />} />
         <Route path="/lectura" element={<Lectura />} /> 
         <Route path="/historial" element={<Historial />} />
+        <Route path="/contacto" element={<Contacto />} />
         <Route path="*" element={<NoEncontrado />} /> 
       </Routes>
             <Footer /> 

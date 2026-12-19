@@ -4,23 +4,48 @@ import { cartas } from '../data/cartas'
 import './Lectura.css'
 import { generarInterpretacion } from '../utils/interpretaciones' 
 import { useTranslation } from 'react-i18next'
+import traduccionesCartas from '../data/traduccionesCartas'
 function Lectura() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  function traducirPosicion(posicion) {
+  const posicionesTraducidas = {
+    'Mensaje principal': t('mensajePrincipal'),
+    'Pasado': t('pasado'),
+    'Presente': t('presente'),
+    'Posible camino': t('posibleCamino'),
+    'Situación actual': t('situacionActual'),
+    'Obstáculo': t('obstaculo'),
+    'Influencia oculta': t('influenciaOculta'),
+    'Influencia externa': t('influenciaExterna'),
+    'Consejo': t('consejoPosicion'),
+    'Posible dirección': t('posibleDireccion')
+  }
+
+  return posicionesTraducidas[posicion] || posicion
+}
+  const idioma = (i18n.resolvedLanguage || i18n.language).split('-')[0]
   const location = useLocation()
   const navigate = useNavigate()
   const consulta = location.state
+  useEffect(() => {
+  if (!consulta || ![1, 3, 6].includes(consulta.cantidad)) {
+    navigate('/consulta', { replace: true })
+  }
+}, [consulta, navigate])
+
   const posiciones = {
-  1: [t('mensajePrincipal')],
-  3: [t('pasado'), t('presente'), t('posibleCamino')],
+  1: ['Mensaje principal'],
+  3: ['Pasado', 'Presente', 'Posible camino'],
   6: [
-    t('situacionActual'),
-    t('obstaculo'),
-    t('influenciaOculta'),
-    t('influenciaExterna'),
-    t('consejoPosicion'),
-    t('posibleDireccion')
+    'Situación actual',
+    'Obstáculo',
+    'Influencia oculta',
+    'Influencia externa',
+    'Consejo',
+    'Posible dirección'
   ]
 }
+
   const [cartasSeleccionadas, setCartasSeleccionadas] = useState([])
   const [interpretacion, setInterpretacion] = useState('')
   const [consejo, setConsejo] = useState('')
@@ -70,14 +95,21 @@ useEffect(() => {
     consejo: resultado.consejo
   }
 
-  const historial = JSON.parse(
-    localStorage.getItem('historialTarot')
-  ) || []
+  try {
+  const historialGuardado = localStorage.getItem('historialTarot')
+  const historial = historialGuardado ? JSON.parse(historialGuardado) : []
+
+  if (!Array.isArray(historial)) {
+    throw new Error('El historial no tiene un formato válido.')
+  }
 
   historial.unshift(nuevaLectura)
 
   localStorage.setItem('historialTarot', JSON.stringify(historial))
-}, [])
+} catch (error) {
+  console.error('Error al guardar la lectura:', error)
+}
+}, []) 
 
 useEffect(() => {
   if (!mostrarInterpretacion) return
@@ -108,19 +140,21 @@ useEffect(() => {
   return (
     <main className="pagina-lectura">
       <section className="encabezado-lectura">
-        <span>✧ TU MOMENTO HA LLEGADO ✧</span>
+        <span>{t('momentoHaLlegado')}</span>
 
-        <h1>Tu lectura de Tarot</h1> 
+         <h1>{t('tuLecturaTarot')}</h1> 
         {consulta && (
   <div className="datos-consulta">
-    <p>Tipo de lectura: {consulta.tipo}</p>
-    <p>Tema: {consulta.tema || 'Lectura general'}</p>
-    <p>Cantidad de cartas: {consulta.cantidad}</p>
+  <p>{t('tipoLectura')}: {t(consulta.tipo)}</p>
 
-    {consulta.pregunta && (
-      <p>Tu pregunta: {consulta.pregunta}</p>
-    )}
-  </div>
+  <p>{t('tema')}: {t(consulta.tema || 'general')}</p>
+
+  <p>{t('cantidadCartas')}: {consulta.cantidad}</p>
+
+  {consulta.pregunta && (
+    <p>{t('tuPregunta')}: {consulta.pregunta}</p>
+  )}
+</div>
 )}
 <div className="cartas-seleccionadas">
   {cartasSeleccionadas.map((carta, index) => (
@@ -135,7 +169,7 @@ useEffect(() => {
       }}
     >
       <span className="posicion-carta">
-        ✧ {carta.posicion} ✧
+        ✧ {traducirPosicion(carta.posicion)} ✧
       </span>
 
       <img
@@ -144,28 +178,30 @@ useEffect(() => {
         className={carta.invertida ? 'carta-invertida' : ''}
       />
 
-      <h3>{carta.nombre}</h3>
+      <h3>
+        {traduccionesCartas[idioma]?.[carta.id]?.nombre || carta.nombre}
+      </h3>
 
       <span className="orientacion-carta">
-        {carta.invertida ? '✧ Carta invertida' : '✧ Carta derecha'}
+        {carta.invertida ? `✧ ${t('cartaInvertida')}` : `✧ ${t('cartaDerecha')}`}
       </span>
     </div>
   ))}
 </div>
 </section>
  
-<p className="mensaje-intuicion">
-  ✧ Conectá con tu intuición. Hay mensajes que esperan ser descubiertos. ✧
-</p> 
+   <p className="mensaje-intuicion">
+  {t('mensajeIntuicion')}
+  </p> 
 
 {mostrarInterpretacion && (
   <section
   ref={interpretacionRef}
   className="interpretacion-lectura revelar-scroll" 
 > 
-    <span>✧ EL MENSAJE DE LAS CARTAS ✧</span>
+    <span>{t('mensajeDeLasCartas')}</span>
 
-    <h2>Lo que las cartas cuentan sobre tu situación</h2>
+     <h2>{t('loQueCuentan')}</h2>
 
     <div className="texto-interpretacion">
       <p>{interpretacion}</p>
@@ -179,9 +215,9 @@ useEffect(() => {
     ref={consejoRef}
     className="consejo-lectura revelar-scroll"
   > 
-    <span>✧ UN MENSAJE PARA VOS ✧</span>
+    <span>{t('mensajeParaVos')}</span>
 
-    <h2>☾ Un consejo para vos</h2>
+     <h2>{t('consejoParaVos')}</h2>
 
     <p>{consejo}</p>
   </section>
