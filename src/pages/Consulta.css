@@ -191,3 +191,34 @@
   z-index: 10;
   pointer-events: auto;
 }
+@media (max-width: 600px) {
+  .opciones-consulta,
+  .temas-consulta,
+  .cantidad-cartas,
+  .pregunta-consulta {
+    margin: 25px auto;
+    padding: 10px 15px;
+  }
+}
+@media (max-width: 600px) {
+  .encabezado-consulta {
+    padding: 30px 18px;
+    margin: 20px auto;
+    text-align: center;
+  }
+
+  .encabezado-consulta h1 {
+    font-size: 32px;
+    line-height: 1.25;
+    letter-spacing: 1px;
+    max-width: 100%;
+    margin: 15px auto;
+  }
+
+  .encabezado-consulta p {
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}

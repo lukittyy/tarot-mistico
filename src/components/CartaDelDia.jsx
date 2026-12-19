@@ -1,8 +1,12 @@
 
 import { useState, useEffect } from 'react'
-import './CartaDelDia.css'
+import { useTranslation } from 'react-i18next'
+import './CartaDelDia.css' 
+import traduccionesCartaDelDia from '../data/traduccionesCartaDelDia'
 
 function CartaDelDia() {
+  const { t, i18n } = useTranslation()
+  const idiomaActual = (i18n.resolvedLanguage || i18n.language).split('-')[0]
   const [carta, setCarta] = useState(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
@@ -19,9 +23,10 @@ function CartaDelDia() {
       }
 
       const datos = await respuesta.json()
+      console.log(datos)
       setCarta(datos)
     } catch (error) {
-      setError('No pudimos conectar con el universo. Intentá nuevamente.')
+      setError(t('errorCarta'))
     } finally {
       setCargando(false)
     }
@@ -36,23 +41,32 @@ function CartaDelDia() {
   }
 
   if (cargando) {
-    return <p>Cargando tu carta del día... ✧</p>
-  }
+  return <p>{t('cargandoCarta')} ✧</p>
+} 
 
   if (error) {
     return (
       <div>
         <p>{error}</p>
         <button onClick={() => obtenerCarta('https://tarostarot.com/api/v1/daily-card')}>
-          Intentar nuevamente
+          {t('intentar')} 
         </button>
       </div>
     )
   }
 
+  const traduccion = traduccionesCartaDelDia[carta.slug]?.[idiomaActual]
+
+const nombreCarta = traduccion?.nombre || carta.name
+
+const significadoCarta =
+  carta.orientation === 'reversed'
+    ? traduccion?.invertida || carta.meaning
+    : traduccion?.derecha || traduccion?.direita || carta.meaning  
+
   return (
     <section className="carta-del-dia">
-      <h2>✧ Tu carta del día ✧</h2>
+      <h2>✧ {t('cartaDelDia')} ✧</h2> 
 
       {carta && (
         <>
@@ -64,15 +78,19 @@ function CartaDelDia() {
             }}
             />
 
-          <h3>{carta.name}</h3>
-          <p>{carta.orientation === 'reversed' ? 'Carta invertida' : 'Carta derecha'}</p>
-          <p>{carta.meaning}</p>
+          <h3>{nombreCarta}</h3>
+          <p>
+              {carta.orientation === 'reversed'
+                ? t('cartaInvertida')
+              : t('cartaDerecha')}
+          </p>
+           <p>{significadoCarta}</p>
 
           <button onClick={sacarOtraCarta}>
-            Descubrir otra carta ✧
+            {t('descubrirOtra')}
           </button>
         </>
-      )}
+      )} 
     </section>
   )
 }

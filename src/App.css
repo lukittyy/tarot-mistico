@@ -47,7 +47,7 @@ main {
 
   color: #f5e9d0;
   text-align: center;
-  padding: 60px 20px;
+  padding: 60px 10px;
 }
 
 
@@ -721,4 +721,55 @@ main::after {
   color: #c9a7eb;
   font-size: 17px;
   text-shadow: 0 0 10px #c9a7eb;
+}
+@media (max-width: 600px) {
+  .portada-zodiacal {
+    min-height: auto;
+    margin: 15px 12px 0;
+    padding: 55px 18px;
+    border-radius: 18px;
+  }
+
+  .portada-zodiacal .presentacion-contenido {
+    max-width: 100%;
+  }
+
+  .portada-zodiacal .presentacion-contenido h1 {
+    font-size: 36px;
+    line-height: 1.2;
+  }
+
+  .portada-zodiacal .presentacion-contenido p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+@media (max-width: 600px) {
+  .circulo-zodiacal {
+    width: 300px;
+    height: 300px;
+  }
+}
+@media (max-width: 600px) {
+  .encabezado-grupo {
+    margin: 25px 0 20px;
+    padding: 8px 5px;
+  }
+
+  .encabezado-grupo h2 {
+    font-size: 27px;
+    letter-spacing: 2px;
+    line-height: 1.3;
+    margin: 12px 0;
+  }
+
+  .encabezado-grupo p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .encabezado-grupo span {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
 }

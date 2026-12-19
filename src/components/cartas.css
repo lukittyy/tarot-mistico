@@ -265,3 +265,40 @@
   color: #0B0912;
   box-shadow: 0 0 20px #B99A6066;
 }
+.grilla-cartas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 35px 20px;
+  justify-items: center;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.grilla-cartas .carta {
+  width: 100%;
+  max-width: 200px;
+  min-width: 0;
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .grilla-cartas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 15px;
+  }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+  .grilla-cartas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 12px;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .grilla-cartas .carta {
+    max-width: 160px;
+  }
+}

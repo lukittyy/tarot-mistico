@@ -1,7 +1,11 @@
 
 import { Link } from 'react-router-dom'
+import SelectorIdioma from './SelectorIdioma'
+import { useTranslation } from 'react-i18next'
 
 function Navbar() {
+  const { t } = useTranslation()
+
   return (
     <header className="encabezado">
       <div className="logo-tarot">
@@ -11,10 +15,11 @@ function Navbar() {
 </div>
 
       <nav>
-        <a href="/#inicio">Inicio</a>
-        <a href="/#cartas">Las cartas</a>
-        <Link to="/consulta">Mi lectura</Link> 
-        <Link to="/historial">Mi historial</Link> 
+           <a href="/#inicio">{t('inicio')}</a>
+           <a href="/#cartas">{t('coleccion')}</a>
+           <Link to="/consulta">{t('consulta')}</Link>
+           <Link to="/historial">{t('historial')}</Link>
+        <SelectorIdioma />
       </nav>
     </header>
   )

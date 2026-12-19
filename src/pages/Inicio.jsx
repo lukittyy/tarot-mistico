@@ -2,6 +2,10 @@
 import Carta from '../components/carta'
 import { Link } from 'react-router-dom' 
 import CartaDelDia from '../components/CartaDelDia'
+import { useTranslation } from 'react-i18next'
+import traduccionesCartas from '../data/traduccionesCartas'
+
+
 import {
   arcanosMayores,
   bastos,
@@ -11,58 +15,55 @@ import {
 } from '../data/cartas'
 
 function Inicio() {
-
+  
+  const { t, i18n } = useTranslation()
 
   const grupos = [
   {
-    nombre: 'Arcanos Mayores',
-    descripcion: 'LOS SECRETOS DEL UNIVERSO',
+    nombre: t('arcanos'),
+    descripcion: t('descArcanos'),
     decoracion: '✧ ✦ ✧',
     cartas: arcanosMayores
   },
   {
-    nombre: 'Bastos',
-    descripcion: 'EL FUEGO · LA PASIÓN · LA ACCIÓN',
+    nombre: t('bastos'),
+    descripcion: t('descBastos'),
     decoracion: '🔥 ☾ ✧ ☽',
     cartas: bastos
   },
   {
-    nombre: 'Copas',
-    descripcion: 'LAS EMOCIONES · EL AMOR · LA INTUICIÓN',
+    nombre: t('copas'),
+    descripcion: t('descCopas'),
     decoracion: '💧 ✧ ☽ ✧',
     cartas: copas
   },
   {
-    nombre: 'Espadas',
-    descripcion: 'LA MENTE · LA VERDAD · LA CLARIDAD',
+    nombre: t('espadas'),
+    descripcion: t('descEspadas'),
     decoracion: '⚔️ ☽ ✦ ☾',
     cartas: espadas
   },
   {
-    nombre: 'Oros',
-    descripcion: 'LA ABUNDANCIA · LA ESTABILIDAD · LO MATERIAL',
+    nombre: t('oros'),
+    descripcion: t('descOros'),
     decoracion: '🪙 ✧ ☼ ✧',
     cartas: oros
   }
-]
+] 
 
   
 return (
   <main>
     <section id="inicio" className="presentacion portada-zodiacal"> 
       <div className="presentacion-contenido">
-        <span>✦ DESCUBRÍ TU CAMINO ✦</span>
+        <span>{t('frasePortada')}</span> 
 
-        <h1>El universo tiene un mensaje para vos</h1>
+        <h1>{t('tituloPortada')}</h1>
+        <p>{t('subtituloPortada')}</p>
+        <Link to="/consulta" className="boton-comenzar">
+          {t('botonComenzar')}
 
-        <p>
-          Conectá con tu intuición y descubrí los mensajes
-          que el Tarot tiene preparados para vos.
-        </p>
-
-        <Link to="/consulta" className="boton-tirada">
-            Comenzar mi lectura ✧
-         </Link> 
+        </Link>
       </div>
 
       <div className="circulo-zodiacal">
@@ -127,14 +128,14 @@ return (
       <div className="titulo-coleccion">
   <span className="adorno-coleccion">✧ ━━━━━ ☾ ━━━━━ ✧</span>
 
-  <h2>Nuestra colección de cartas</h2>
+  <h2>{t('tituloColeccion')}</h2>
 
-  <p>78 cartas, infinitos mensajes por descubrir</p>
+<p>{t('descripcionColeccion')}</p>
 
-  <span className="subtitulo-coleccion">✦ EXPLORÁ LOS SECRETOS DEL TAROT ✦</span>
+<span className="subtitulo-coleccion">{t('subtituloColeccion')}</span> 
 </div> 
 
-      <div className="contenedor-cartas">
+      <div className="coleccion-cartas"> 
         {grupos.map((grupo) => (
           <section className="grupo-cartas" key={grupo.nombre}>
             <div className="encabezado-grupo">
@@ -144,15 +145,24 @@ return (
               <span>✧ ━━━━━━━━━ ✧</span>
             </div>
 
-            <div className="contenedor-cartas">
-              {grupo.cartas.map((carta) => (
-                <Carta
-                  key={carta.id}
-                  nombre={carta.nombre}
-                  imagen={carta.imagen}
-                  significado={carta.significado}
-                />
-              ))}
+            <div className="grilla-cartas"> 
+              
+             {grupo.cartas.map((carta) => {
+             const idiomaActual = i18n.resolvedLanguage || i18n.language
+             const idioma = idiomaActual.split('-')[0]
+             const traduccion = traduccionesCartas[idioma]?.[carta.id]
+             console.log(carta.id, carta.nombre, traduccion?.nombre)
+
+           return (
+            <Carta
+              key={carta.id}
+              nombre={traduccion?.nombre || carta.nombre}
+              imagen={carta.imagen}
+              significado={traduccion?.significado || carta.significado}
+             />
+            )
+        })} 
+
             </div>
           </section>
         ))}
