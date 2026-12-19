@@ -26,6 +26,14 @@ El proyecto combina una colección de 78 cartas, interpretaciones personalizadas
 - CSS3
 - Fetch API
 - LocalStorage
+- i18next
+- React-i18next
+
+## 🌎 Idiomas y diseño
+
+- Interfaz disponible en español, inglés y portugués.
+- Diseño responsive, adaptable a celulares, tablets y computadoras.
+
 
 ## 🌐 API utilizada
 
