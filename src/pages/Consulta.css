@@ -222,3 +222,25 @@
     margin: 0 auto;
   }
 }
+/* Mantener los textos claros en las opciones */
+.tema,
+.tema:focus,
+.tema:hover {
+  color: #F8F3FC !important;
+  -webkit-text-fill-color: #F8F3FC;
+}
+
+.opcion-lectura h3,
+.opcion-lectura p,
+.cantidad h3,
+.cantidad p {
+  color: #F8F3FC;
+}
+
+.opciones-consulta h2,
+.temas-consulta h2,
+.pregunta-consulta h2,
+.cantidad-cartas h2 {
+  color: #F8F3FC !important;
+  -webkit-text-fill-color: #F8F3FC;
+}

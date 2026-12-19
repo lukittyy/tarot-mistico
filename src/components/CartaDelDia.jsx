@@ -23,7 +23,11 @@ function CartaDelDia() {
       }
 
       const datos = await respuesta.json()
-      
+
+       if (!datos || !datos.name || !datos.image) {
+       throw new Error('Los datos de la carta no son válidos.')
+      }
+
       setCarta(datos)
     } catch (error) {
       setError(t('errorCarta'))
